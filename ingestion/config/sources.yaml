@@ -1,0 +1,148 @@
+# Data Sources Configuration
+# All sources are free and open source
+
+sources:
+  bgpstream:
+    enabled: true
+    type: bgp
+    collectors:
+      - rrc00    # RIPE RIS
+      - rrc01
+      - rrc03
+      - rrc04
+      - rrc05
+      - rrc06
+      - rrc07
+      - rrc10
+      - rrc11
+      - rrc12
+      - rrc13
+      - rrc14
+      - rrc15
+      - rrc16
+      - rrc18
+      - rrc19
+      - rrc20
+      - rrc21
+      - rrc22
+      - rrc23
+      - rrc24
+      - rrc25
+      - rrc26
+      - route-views2
+      - route-views3
+      - route-views4
+      - route-views6
+      - route-views.eqix
+      - route-views.isc
+      - route-views.kixp
+      - route-views.jinx
+      - route-views.linx
+      - route-views.nwax
+      - route-views.perth
+      - route-views.sg
+      - route-views.soxrs
+      - route-views.sydney
+      - route-views.telxatl
+      - route-views.wide
+    record_types: ['updates', 'ribs']
+    window_seconds: 60
+    interval: 60
+  
+  ioda:
+    enabled: true
+    type: outage
+    base_url: "https://ioda.caida.org/api/v1"
+    timeout: 30
+    interval: 300  # 5 minutes
+    cache_ttl: 300
+  
+  mozilla_outages:
+    enabled: true
+    type: outage
+    project_id: "moz-fx-data-shared-prod"
+    dataset: "internet_outages.global_outages_v1"
+    interval: 3600  # 1 hour
+    lookback_hours: 24
+  
+  ripe_atlas:
+    enabled: true
+    type: measurement
+    base_url: "https://atlas.ripe.net/api/v2"
+    timeout: 30
+    interval: 600  # 10 minutes
+    
+    # Ping measurements to popular destinations
+    measurements:
+      - id: 6001  # Google DNS
+      - id: 6002  # Cloudflare DNS
+      - id: 6003  # Quad9 DNS
+    
+    # RIPE Atlas anchors (stable measurement points)
+    anchors:
+      enabled: true
+      limit: 100
+  
+  cloudflare_radar:
+    enabled: true
+    type: traffic
+    base_url: "https://api.cloudflare.com/client/v4/radar"
+    api_token: "${CF_API_TOKEN}"  # Get free token from Cloudflare
+    interval: 300  # 5 minutes
+    
+    endpoints:
+      - /bgp/routes/stats
+      - /attacks/layer3/top
+      - /quality/osi
+  
+  anomali_limo:
+    enabled: true
+    type: threat
+    base_url: "https://limo.anomali.com/api/v1/taxii"
+    username: "guest"
+    password: "guest"
+    collection: "guest.Abuse_ch"
+    interval: 900  # 15 minutes
+  
+  netcraft:
+    enabled: true
+    type: threat
+    base_url: "https://threatfeed.netcraft.com/v1"
+    interval: 300  # 5 minutes
+  
+  greynoise:
+    enabled: true
+    type: threat
+    base_url: "https://api.greynoise.io/v3"
+    api_key: "${GREYNOISE_API_KEY}"  # Free tier available
+    interval: 3600  # 1 hour
+    
+  ipinfo:
+    enabled: true
+    type: enrichment
+    base_url: "https://ipinfo.io"
+    api_token: "${IPINFO_TOKEN}"  # Free tier available
+    cache_size: 10000
+    cache_ttl: 86400  # 24 hours
+
+# Processing configuration
+processing:
+  batch_size: 1000
+  max_queue_size: 10000
+  enrichment:
+    geolocation: true
+    asn_lookup: true
+    rdns_lookup: false  # Disabled by default (slow)
+
+# Output topics
+kafka:
+  topics:
+    raw_bgp: "raw-bgp-updates"
+    raw_outages: "internet-outages"
+    raw_threats: "threat-intel"
+    anomalies: "anomalies"
+    events: "cyber-events"
+    metrics: "system-metrics"
+  
+  partitions: 3
+  replication_factor: 1

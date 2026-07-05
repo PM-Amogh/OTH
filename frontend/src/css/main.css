@@ -1,0 +1,59 @@
+:root {
+    --oth-primary: #0d6efd;
+    --oth-secondary: #6c757d;
+    --oth-success: #198754;
+    --oth-danger: #dc3545;
+    --oth-warning: #ffc107;
+    --oth-info: #0dcaf0;
+    --oth-dark: #1a1d21;
+    --oth-bg: #f8f9fa;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--oth-bg);
+    color: #333;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.5rem;
+    color: #666;
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--oth-primary), #0a58ca);
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.btn {
+    border-radius: 6px;
+}
+
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.badge-critical { background-color: #dc3545; }
+.badge-high { background-color: #fd7e14; }
+.badge-medium { background-color: #ffc107; color: #000; }
+.badge-low { background-color: #198754; }
